@@ -10,7 +10,8 @@ export type Dir = 'rtl' | 'ltr';
 
 /** Sections reachable from the menu (ids are the same in both languages). */
 export type NavTarget = 'home' | 'about' | 'services' | 'portfolio' | 'process' | 'faq' | 'contact';
-export type CornerstoneKey = 'performance' | 'strategy' | 'production' | 'growth';
+/** PDF §4 "Two Core Services" (shown in the 3D cornerstones chapter): content + advertising. */
+export type CornerstoneKey = 'content' | 'advertising';
 export type ProjectSlug = 'hajiss' | 'ghalia' | 'odun';
 
 export interface Content {
@@ -22,7 +23,7 @@ export interface Content {
   nav: {
     items: { target: NavTarget; label: string }[];
     privacy: string;
-    /** "Let's Talk / Book a Strategy Call" */
+    /** "Let's Talk / Book a Free Consultation" */
     cta: { short: string; long: string };
   };
 
@@ -41,7 +42,7 @@ export interface Content {
   /** PDF §4 */
   cornerstones: {
     title: string;
-    /** "We operate at the intersection…" split at the em dash for layout. */
+    /** The intro sentence ("Our work rests on two connected services.") + the line it leads to. */
     statement: { lead: string; emphasis: string };
     items: { key: CornerstoneKey; title: string; /** English term shown in the AR copy */ term?: string; body: string }[];
   };
@@ -60,7 +61,7 @@ export interface Content {
     items: { num: string; title: string; body: string }[];
   };
 
-  /** PDF §7 — "Scope" lists are split on commas into tags (same words). */
+  /** PDF §7 — "Scope" lines are split into tags at their commas / "and" (same words). */
   portfolio: {
     title: string;
     label?: string;

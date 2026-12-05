@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Euler, MathUtils, Matrix4, MeshBasicMaterial, Object3D, Quaternion, Raycaster, TorusGeometry, Vector2, Vector3, type Group, type Mesh } from 'three';
 import { ARCH_ANGLES, ORB, PLAZA } from './layout';
-import { Camera, Chart, Growth, Target } from '../props/objects';
+import { Comment, Megaphone } from '../props/objects';
 import { token, type Token } from '../palette';
 import { world } from '../state';
 import { pick } from '@/interaction/hold';
@@ -19,17 +19,19 @@ import { useApp } from '@/store/app';
  */
 
 const { damp, lerp, smoothstep } = MathUtils;
-const OBJECTS = [Chart, Target, Camera, Growth];
-const COLORS: Token[] = ['blue', 'green', 'blueLight', 'greenLight'];
-const RADIUS = [2.4, 2.85, 3.3, 3.75];
-const TILT: [number, number][] = [[0.42, 0.18], [-0.3, 0.38], [0.55, -0.3], [-0.2, -0.45]];
-const SPEED = [0.36, 0.3, 0.25, 0.21];
+/** PDF §4 — the two core services: content that communicates (a speech bubble), advertising that converts (a megaphone). */
+const OBJECTS = [Comment, Megaphone];
+const COLORS: Token[] = ['blue', 'green'];
+const RADIUS = [2.6, 3.4];
+const TILT: [number, number][] = [[0.42, 0.18], [-0.3, 0.38]];
+const SPEED = [0.34, 0.25];
+const N = OBJECTS.length;
 const MERGED = { radius: 3.0, tilt: [0.3, 0.1] as [number, number] };
 const easeBack = (x: number) => (x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2));
 const easeInOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 
-/** Plinth tops (world), where each planet waits before lift-off. */
-const PLINTHS = ARCH_ANGLES.map(
+/** Plinth tops (world), where each planet waits before lift-off: the two central plinths of the four. */
+const PLINTHS = [ARCH_ANGLES[1], ARCH_ANGLES[2]].map(
   (a) => new Vector3(PLAZA.center.x + Math.cos(a) * (PLAZA.archRadius - 2.1), 2.0, PLAZA.center.z + Math.sin(a) * (PLAZA.archRadius - 2.1)),
 );
 /** Live world positions (the Director's fly-to reads them). */
@@ -52,7 +54,7 @@ export function Planets() {
   const ringMat = useMemo(() => COLORS.map((c) => new MeshBasicMaterial({ color: token(c).multiplyScalar(1.5), transparent: true, opacity: 0, depthWrite: false })), []);
   useEffect(() => () => (ringGeo.forEach((g) => g.dispose()), ringMat.forEach((m) => m.dispose())), [ringGeo, ringMat]);
 
-  const state = useMemo(() => ({ time: 0, hovered: -1, hoverScale: [1, 1, 1, 1], lift: [0, 0, 0, 0] }), []);
+  const state = useMemo(() => ({ time: 0, hovered: -1, hoverScale: new Array(N).fill(1), lift: new Array(N).fill(0) }), []);
 
   useFrame(({ clock, camera, size }, delta) => {
     const dt = Math.min(delta, 1 / 20);
@@ -62,13 +64,13 @@ export function Planets() {
     state.time += dt * (reduced ? 0 : 1 - world.focusW * 0.94);
     const meet = easeInOut(world.meet);
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < N; i++) {
       const r = world.reveal[i];
       const lift = easeInOut(smoothstep(r, 0.45, 1));
       state.lift[i] = lift;
-      // orbit (own tilt/radius → shared ring when the cornerstones meet)
+      // orbit (own tilt/radius → shared ring when the cornerstones meet, evenly spaced on it)
       const radius = lerp(RADIUS[i], MERGED.radius, meet);
-      const theta = lerp(i * 1.7 + state.time * SPEED[i], i * (Math.PI / 2) + state.time * 0.22, meet);
+      const theta = lerp(i * 1.7 + state.time * SPEED[i], i * ((Math.PI * 2) / N) + state.time * 0.22, meet);
       tiltE.set(lerp(TILT[i][0], MERGED.tilt[0], meet), 0, lerp(TILT[i][1], MERGED.tilt[1], meet));
       tiltM.makeRotationFromEuler(tiltE);
       local.set(Math.cos(theta) * radius, 0, Math.sin(theta) * radius).applyMatrix4(tiltM);

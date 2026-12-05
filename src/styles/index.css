@@ -158,8 +158,9 @@
     border-color: var(--color-mist);
   }
 
+  /* sized for the content-writing headline ("Content That Communicates & Advertising That Converts.", 4 lines) */
   .hero-title {
-    font-size: clamp(3.5rem, 9.6vw, 11.25rem);
+    font-size: clamp(2.6rem, 6vw, 6.25rem);
   }
   .hero-title:lang(ar) {
     font-size: clamp(2.75rem, 6.6vw, 7.5rem);

@@ -141,7 +141,8 @@ function ScrollHint({ label }: { label: string }) {
 
 /** Core Pillars Bar — infinite marquee, ✦ separators. A real list stays available to assistive tech. */
 function PillarsBar({ pillars }: { pillars: string[] }) {
-  const run = [...pillars, ...pillars];
+  // each half of the loop must be wider than the screen: repeat the pillars to at least 8 entries
+  const run = Array.from({ length: Math.max(2, Math.ceil(8 / Math.max(1, pillars.length))) }, () => pillars).flat();
   return (
     <div data-hero-in className="relative border-t border-mist/10 bg-night/60">
       <ul className="sr-only">

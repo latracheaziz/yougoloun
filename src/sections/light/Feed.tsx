@@ -81,7 +81,8 @@ export function Feed() {
   const t = useContent();
   const f = t.ui.feed;
   const reduced = useApp((s) => s.reducedMotion);
-  const production = t.cornerstones.items.find((c) => c.key === 'production') ?? t.cornerstones.items[0];
+  // the studio's creatives: "Content That Communicates" (PDF §4)
+  const production = t.cornerstones.items.find((c) => c.key === 'content') ?? t.cornerstones.items[0];
   const side: 1 | -1 = t.dir === 'rtl' ? -1 : 1;
 
   const root = useRef<HTMLElement>(null);

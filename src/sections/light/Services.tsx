@@ -13,11 +13,8 @@ import type { ObjKey } from '@/gl/stage/ObjectStage';
 
 // glossy 3D object per service (lazy 3D chunk), in front of the hover photo
 const ObjectStage = lazy(() => import('@/gl/stage/ObjectStage'));
-/** Service number -> its object (01 performance ... 12 community). */
-const SERVICE_OBJECTS: Record<string, ObjKey> = {
-  '01': 'chart', '02': 'logo', '03': 'hash', '04': 'camera', '05': 'play', '06': 'megaphone',
-  '07': 'target', '08': 'phone', '09': 'bell', '10': 'comment', '11': 'growth', '12': 'heart',
-};
+/** Service number -> its object (01 content writing: a speech bubble · 02 media buying: a megaphone). */
+const SERVICE_OBJECTS: Record<string, ObjKey> = { '01': 'comment', '02': 'megaphone' };
 
 type Filter = 'all' | ServiceCategory;
 const FILTERS: Filter[] = ['all', 'growth', 'brand', 'content'];
@@ -137,7 +134,8 @@ export function Services() {
             </h2>
           </div>
           <div data-reveal="up" role="group" aria-label={t.services.label} className="col-span-12 flex flex-wrap gap-x-8 gap-y-3 lg:col-span-5 lg:justify-end">
-            {FILTERS.map((f) => (
+            {/* only categories that have services (no empty "00" tab) */}
+            {FILTERS.filter((f) => counts[f] > 0).map((f) => (
               <button
                 key={f}
                 type="button"

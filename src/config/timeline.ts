@@ -51,11 +51,11 @@ export const timeline = {
       keys: { fan: [0, 0.45], chatter: [0.25, 1] },
     },
     {
-      id: 'cornerstones', // PDF §4 — four objects (chart, target, camera, arrow) on orbits that merge
+      id: 'cornerstones', // PDF §4 — the two core services (content, advertising) as objects on orbits that merge
       length: 200,
       content: fade,
       keys: {
-        rings: [[0.04, 0.2], [0.2, 0.36], [0.36, 0.52], [0.52, 0.68]],
+        rings: [[0.04, 0.3], [0.3, 0.56]],
         intersect: [0.72, 0.94],
       },
     },

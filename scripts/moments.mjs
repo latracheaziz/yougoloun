@@ -38,7 +38,7 @@ const KEY = [
   ['3c-word-from', { selector: '#statements', vh: 0.04 }],
   ['3d-word-morph', { selector: '#statements', vh: 0.3 }],
   ['3e-word-to', { selector: '#statements', vh: 0.7 }],
-  ['4-services', { selector: '#services', vh: 0.35 }, { hover: '#services li:nth-child(4) button', tap: '#services li:nth-child(4) button' }],
+  ['4-services', { selector: '#services', vh: 0.35 }, { hover: '#services li:nth-child(2) button', tap: '#services li:nth-child(2) button' }],
   ['4a-services-lower', { selector: '#services', vh: 1.3 }],
   ['4b-buzz', { selector: '#buzz', vh: 0.12 }],
   ['4c-buzz-lower', { selector: '#buzz', vh: 0.85 }],

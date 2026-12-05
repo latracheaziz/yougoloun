@@ -9,9 +9,9 @@ export type ServiceCategory = 'growth' | 'brand' | 'content';
 
 /** Filter groups, by service number (client-defined). */
 export const serviceCategories: Record<ServiceCategory, readonly string[]> = {
-  growth: ['01', '07', '08', '09', '11'],
-  brand: ['02', '10', '12'],
-  content: ['03', '04', '05', '06'],
+  growth: ['02'], // media buying & paid advertising
+  brand: [],
+  content: ['01'], // content writing & brand messaging
 };
 
 export const categoryOf = (num: string): ServiceCategory =>
@@ -26,18 +26,8 @@ export const brandImages = {
 
 /** Hover preview per service: which brand visual, and which part of it (CSS background-position + zoom). */
 export const servicePreviews: Record<string, { image: keyof typeof brandImages; position: string; zoom: number }> = {
-  '01': { image: 'analytics', position: '82% 22%', zoom: 2.1 }, // growth charts
-  '02': { image: 'studio', position: '62% 55%', zoom: 1.5 }, // the studio
-  '03': { image: 'social', position: '50% 35%', zoom: 1.5 }, // post frame
-  '04': { image: 'social', position: '12% 55%', zoom: 2.2 }, // heritage street
-  '05': { image: 'analytics', position: '22% 88%', zoom: 2.4 }, // waveform
-  '06': { image: 'social', position: '52% 48%', zoom: 2.2 }, // creator
-  '07': { image: 'studio', position: '92% 45%', zoom: 2.2 }, // city through the window
-  '08': { image: 'studio', position: '18% 62%', zoom: 2.0 }, // phone + ads
-  '09': { image: 'analytics', position: '18% 48%', zoom: 2.0 }, // mobile analytics
-  '10': { image: 'studio', position: '18% 22%', zoom: 1.9 }, // headline copy
-  '11': { image: 'analytics', position: '20% 18%', zoom: 2.2 }, // dashboards
-  '12': { image: 'social', position: '80% 66%', zoom: 2.4 }, // likes & reactions
+  '01': { image: 'studio', position: '18% 22%', zoom: 1.9 }, // content writing — headline copy
+  '02': { image: 'analytics', position: '82% 22%', zoom: 2.1 }, // media buying — growth charts
 };
 
 // ── Portfolio ───────────────────────────────────────────────────────────────────────

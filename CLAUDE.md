@@ -4,7 +4,7 @@ Site for a digital marketing & growth agency in Hail, KSA. يقولون = "they 
 Two parts, one page:
 1. **3D part (cinematic, WebGL, bright brand-blue sky):** a social-media world — the logo's two speech bubbles as
    glossy 3D objects among phones, hearts, comments, megaphone, bell… → About: phones fan out, comment bubbles fly
-   into the logo → four cornerstone objects (chart, target, camera, growth arrow) on orbits that merge round the logo
+   into the logo → the two core services (speech bubble, megaphone) on orbits that merge round the logo
    → a dive into the logo and the clouds until the screen is white. (The Earth was removed at the client's request.)
 2. **Light site (editorial, document scroll, brand blue/green/navy):** the cloud white becomes the paper background; a payoff
    ("27.5219° N · 41.6907° E — حائل / Hail, Saudi Arabia"), then positioning, services, platforms, portfolio,

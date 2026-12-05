@@ -1,6 +1,10 @@
 import type { Content } from './types';
 
-/** English copy — verbatim from docs/yougoloun-content.pdf (pages 1–4). */
+/**
+ * English copy — verbatim from docs/yougoloun-content.pdf (pages 1–3; the content-writing & media-buying
+ * version, Dec 2026). Editorial decision (confirmed): email = yougoloun@natheelco.com (the PDF's English
+ * page reads "yougoloun.com@…", its Arabic page has the confirmed address).
+ */
 export const en: Content = {
   lang: 'en',
   dir: 'ltr',
@@ -18,68 +22,65 @@ export const en: Content = {
       { target: 'contact', label: 'Contact' },
     ],
     privacy: 'Privacy Policy',
-    cta: { short: "Let's Talk", long: 'Book a Strategy Call' },
+    cta: { short: "Let's Talk", long: 'Book a Free Consultation' },
   },
 
   // §2 Hero
   hero: {
-    tagline: 'FULL-SERVICE DIGITAL MARKETING & GROWTH AGENCY FOR GCC & MENA',
-    headline: 'Moving Brands Forward.',
+    tagline: 'CONTENT WRITING & MEDIA BUYING AGENCY FOR GCC & MENA',
+    headline: 'Content That Communicates & Advertising That Converts.',
     subheadline:
-      'Strategy grounded in operations. Creative powered by AI and real-world production. Execution measured in results. We build complete digital growth engines for businesses that mean business across the GCC and MENA.',
-    actions: { primary: 'Book a Strategy Call', secondary: 'View Our Work' },
-    pillars: ['Strategic Execution', 'Data-Driven Growth', 'AI & Studio Production', 'Integrated Revenue Systems'],
+      'We write the content that carries your message and run the ads that turn attention into orders, store visits, and sales. Two focused services, built for businesses across the GCC and MENA.',
+    actions: { primary: 'Book a Free Consultation', secondary: 'View Our Work' },
+    pillars: ['Content That Communicates', 'Advertising That Converts'],
   },
 
   // §3 About
   about: {
     title: 'About Yougoloun',
-    body: 'Yougoloun operates as a strategic growth partner and extension of your business. We move brands beyond vanity metrics and scattered campaigns by building structured, repeatable marketing systems across brand strategy, content production, paid acquisition, and customer retention.',
+    body: 'Yougoloun is a content writing and media buying agency. We write Arabic and English copy that states your message clearly, and we run paid campaigns that turn that message into measurable results: online orders, store visits, and inquiries. Everything we do is tied to one question: did it reach the right people, and did it lead them to act?',
   },
 
-  // §4 Four Principal Marketing Cornerstones
+  // §4 Two Core Services
   cornerstones: {
-    title: 'Four Principal Marketing Cornerstones',
+    title: 'Two Core Services',
     statement: {
-      lead: 'We operate at the intersection of four principal marketing cornerstones',
-      emphasis: 'Building systems, not campaigns.',
+      lead: 'Our work rests on two connected services.',
+      emphasis: 'The content gives people a reason to care, and the advertising puts it in front of the right people.',
     },
     items: [
-      { key: 'performance', title: 'Performance', body: 'Data-driven acquisition strategies that maximize your return on ad spend (ROAS).' },
-      { key: 'strategy', title: 'Strategy', body: 'Identity and positioning systems that build lasting brand trust.' },
-      { key: 'production', title: 'Production', body: 'High-impact visual storytelling, studio shoots, and AI-assisted content systems.' },
-      { key: 'growth', title: 'Growth', body: 'Integrated conversion and retention funnels for predictable scaling.' },
+      { key: 'content', title: 'Content That Communicates', body: "Clear, persuasive Arabic and English writing that carries your brand's message across social media, ads, websites, and product pages." },
+      { key: 'advertising', title: 'Advertising That Converts', body: 'Paid campaigns on Meta, TikTok, Snapchat, and Google Ads, planned and tracked to deliver orders, visits, and leads at a cost that makes sense.' },
     ],
   },
 
-  // §5 Core Positioning
+  // §5 Core Positioning: From Message to Results
   positioning: {
     label: 'Core Positioning',
-    title: 'From Attention to Revenue Systems',
+    title: 'From Message to Results',
     items: [
-      { num: '01', from: 'Visibility', to: 'To Conversion', body: 'Turning targeted reach into measurable store visits, inquiries, and online orders.' },
-      { num: '02', from: 'Content', to: 'To Structured Systems', body: 'Replacing random posting with purposeful content engines built around customer psychology.' },
-      { num: '03', from: 'Branding', to: 'To Revenue-Driven Identity', body: 'Crafting cohesive visual and verbal identities that command premium market positioning.' },
+      { num: '01', from: 'Writing', to: 'To Clarity', body: 'Copy that says what your brand offers, in a voice your audience recognizes.' },
+      { num: '02', from: 'Content', to: 'To Action', body: 'Every post, ad, and page ends with a clear next step: follow, order, visit, or message us.' },
+      { num: '03', from: 'Ads', to: 'To Revenue', body: 'Campaigns measured against real outcomes (orders, store visits, inquiries), so the budget goes to what works.' },
     ],
   },
 
-  // §6 Complete Agency Services
+  // §6 Our Services
   services: {
-    title: 'Complete Agency Services',
-    label: 'Full-Service Offering',
+    title: 'Our Services',
+    // the hero's "Two focused services" (the PDF gives §6 no label of its own)
+    label: 'Two focused services',
     items: [
-      { num: '01', title: 'Performance Marketing & Paid Media', body: 'Data-driven acquisition campaigns across Meta (Instagram & Facebook), TikTok, Snapchat, and Google Ads to maximize lead quality and sales.' },
-      { num: '02', title: 'Brand Strategy & Visual Identity', body: 'Building distinctive brand identities, brand guidelines, packaging direction, and market positioning tailored to GCC audiences.' },
-      { num: '03', title: 'Social Media Management & Growth', body: 'End-to-end content calendars, account management, and platform-native strategies that grow engaged communities.' },
-      { num: '04', title: 'Commercial Photography & On-Location Production', body: 'Professional food, beverage, and product photography, menu shoots, and high-definition promotional reels filmed on location to showcase authentic quality.' },
-      { num: '05', title: 'Video & AI-Powered Creative Content', body: 'AI-enhanced visuals, motion graphics, and modern short-form video storytelling designed to capture attention fast.' },
-      { num: '06', title: 'Influencer Marketing & UGC Campaigns', body: 'Identifying, contracting, and managing relevant content creators and food/lifestyle influencers, alongside producing authentic User-Generated Content (UGC) that builds immediate social proof.' },
-      { num: '07', title: 'Search Engine Optimization (SEO) & Google Business Profile', body: 'Improving organic search rankings on Google and optimizing local Google Maps listings so nearby customers discover your physical branches first.' },
-      { num: '08', title: 'Web Design, Landing Pages & Conversion Optimization (CRO)', body: 'Designing fast, mobile-first websites and high-converting landing pages backed by continuous A/B testing of creatives and funnels.' },
-      { num: '09', title: 'E-Commerce Growth & Customer Retention (WhatsApp, Email & SMS)', body: 'Managing online store campaigns (Salla, Zid, Shopify), reducing cart abandonment, and building automated WhatsApp, email, and loyalty flows that turn one-time buyers into repeat customers.' },
-      { num: '10', title: 'Bilingual Copywriting & Brand Messaging', body: 'Crafting persuasive Arabic and English copy for websites, ad campaigns, product descriptions, packaging, and brand storytelling.' },
-      { num: '11', title: 'Tracking Infrastructure & Performance Analytics', body: 'Setting up Meta, TikTok, Snapchat, and Google Analytics (GA4) tracking pixels alongside transparent monthly KPI dashboards measuring real ROAS.' },
-      { num: '12', title: 'Community & Online Reputation Management', body: 'Proactive management of social media comments, direct messages, and Google Maps reviews to protect brand image and boost customer satisfaction.' },
+      {
+        num: '01',
+        title: 'Content Writing & Brand Messaging',
+        body: 'Arabic and English copy, including local dialect where it suits the brand, for social media posts, reel and video scripts, story copy, ad creatives, websites, product descriptions, and launch campaigns. Every piece includes a clear call to action.',
+      },
+      {
+        num: '02',
+        title: 'Media Buying & Paid Advertising',
+        body: 'Planning, launching, and optimizing paid campaigns on Meta (Instagram & Facebook), TikTok, Snapchat, and Google Ads, with pixel and conversion tracking set up and monthly reports on cost per acquisition and return on ad spend.',
+      },
     ],
   },
 
@@ -93,21 +94,21 @@ export const en: Content = {
         name: 'Hajiss Cafe',
         nameAlt: 'مقهى هاجس',
         description: 'A specialty coffee destination dedicated strictly to refined coffee craft and cafe hospitality, designed without a working space.',
-        scope: ['Brand positioning', 'visual storytelling', 'specialty coffee photography', 'local Google Maps optimization', 'launch campaigns'],
+        scope: ['Launch content writing', 'media buying'],
       },
       {
         slug: 'ghalia',
         name: 'Ghalia Chocolate',
         nameAlt: 'شوكولاتة غالية',
         description: 'An artisanal chocolate and luxury confectionery brand crafted for elevated gifting and indulgence.',
-        scope: ['Luxury visual identity direction', 'commercial product photography', 'seasonal gifting campaigns', 'paid social acquisition'],
+        scope: ['Seasonal gifting campaign copy', 'paid social acquisition'],
       },
       {
         slug: 'odun',
         name: 'Odun Pide',
         nameAlt: 'أودن بيديه',
         description: 'An authentic Turkish baked goods and traditional oven-baked pide concept bringing handcrafted flavors to the table.',
-        scope: ['Brand launch strategy', 'on-location food videography', 'influencer tasting campaigns', 'local awareness ads'],
+        scope: ['Launch copywriting', 'local awareness ads'],
       },
     ],
   },
@@ -118,10 +119,10 @@ export const en: Content = {
     label: '4-Step Process',
     stepLabel: 'Step',
     steps: [
-      { num: '01', title: 'Discovery & Audit', body: 'We analyze your business model, competitors, target audience, and current digital presence to uncover growth opportunities.' },
-      { num: '02', title: 'Strategy & Infrastructure Setup', body: 'We build your custom marketing roadmap, set up tracking pixels and analytics, and establish your visual and messaging guidelines.' },
-      { num: '03', title: 'Production & Campaign Launch', body: 'Our creative and media teams produce your photo, video, and copy assets and launch targeted campaigns across key channels.' },
-      { num: '04', title: 'Optimization & Scaling', body: 'We track real conversion data weekly, refine underperforming creatives, and scale winning campaigns for sustainable revenue growth.' },
+      { num: '01', title: 'Discovery & Audit', body: 'We learn your business, audience, competitors, and current content and ad accounts to find where the message and the budget can work harder.' },
+      { num: '02', title: 'Messaging & Tracking Setup', body: 'We define your voice and key messages, agree on a content plan, and set up pixel and conversion tracking.' },
+      { num: '03', title: 'Writing & Campaign Launch', body: 'We write the content and ad copy and launch targeted campaigns on the right platforms.' },
+      { num: '04', title: 'Optimization & Scaling', body: 'We review results weekly, rewrite what underperforms, and put more budget behind the ads that convert.' },
     ],
   },
 
@@ -136,19 +137,19 @@ export const en: Content = {
       },
       {
         q: 'Do you offer both one-time launch packages and monthly retainers?',
-        a: 'Yes. We provide complete brand launch packages for new concepts as well as ongoing monthly growth retainers covering content, media buying, and analytics.',
+        a: 'Yes. We provide launch packages for new concepts (a content plan plus launch campaigns) and monthly retainers covering content writing and media buying.',
       },
       {
         q: 'How do you measure campaign success?',
-        a: 'Every partnership is tied to clear KPIs, including cost per acquisition (CPA), return on ad spend (ROAS), qualified leads, store foot traffic, and online order revenue.',
+        a: 'Every partnership is tied to clear KPIs—including cost per acquisition (CPA), return on ad spend (ROAS), qualified leads, store foot traffic, and online order revenue.',
       },
     ],
   },
 
   // §10 Call-to-Action & Footer
   contact: {
-    headline: 'Ready to build a predictable growth engine for your brand?',
-    body: 'Book a free strategy consultation with the Yougoloun team today.',
+    headline: 'Ready for content that communicates and advertising that converts?',
+    body: 'Book a free consultation with the Yougoloun team today.',
     labels: { email: 'Email', phone: 'Phone / WhatsApp', location: 'Locations' },
     location: 'Hail, Kingdom of Saudi Arabia',
     copyright: '© 2026 YOUGOLOUN (يقولون). All rights reserved.',
@@ -161,14 +162,14 @@ export const en: Content = {
     menu: 'Menu',
     close: 'Close',
     switchLang: { label: 'العربية', short: 'AR', ariaLabel: 'التبديل إلى العربية' },
-    rail: { label: 'Chapters', chapters: ['Home', 'About', 'Cornerstones', 'Positioning'] },
+    rail: { label: 'Chapters', chapters: ['Home', 'About', 'Core Services', 'Positioning'] },
     holdHint: 'Hold anywhere to awaken the voice',
     cursor: { view: 'View', drag: 'Drag', talk: 'Talk', react: 'React', hold: 'Hold' },
     altitude: 'Altitude',
     localTime: 'Local time in Hail',
     sound: { on: 'Sound on', off: 'Sound off' },
     whatsapp: 'WhatsApp',
-    whatsappMessage: "Hello Yougoloun, I'd like to book a strategy call.",
+    whatsappMessage: "Hello Yougoloun, I'd like to book a free consultation.",
     loading: 'Loading',
     hailLabel: 'Hail, KSA',
     earthCredit: 'Earth textures: Solar System Scope (CC BY 4.0)',
@@ -223,17 +224,17 @@ export const en: Content = {
       },
     },
     process: {
-      scenes: ['Growth audit', 'Roadmap & tracking', 'Production & launch', 'Optimization & scaling'],
+      scenes: ['Audit', 'Messaging & tracking', 'Writing & launch', 'Optimization & scaling'],
       audit: {
-        axes: ['Business model', 'Competitors', 'Audience', 'Digital presence'],
+        axes: ['Business', 'Audience', 'Competitors', 'Content & ads'],
         today: 'Today',
         potential: 'Potential',
-        found: 'Growth opportunities found',
+        found: 'Where the message and budget can work harder',
       },
       roadmap: {
-        title: 'Marketing roadmap',
+        title: 'Messaging plan',
         weeks: 'Weeks',
-        rows: ['Roadmap', 'Tracking & analytics', 'Visual guidelines', 'Messaging'],
+        rows: ['Brand voice', 'Key messages', 'Content plan', 'Conversion tracking'],
         tracking: 'Tracking',
         site: 'Your site',
         connected: 'Connected',
@@ -246,7 +247,7 @@ export const en: Content = {
   // ⚠ NOT FROM THE PDF — title approved by the client
   seo: {
     title: 'Yougoloun | Digital Marketing & Growth Agency in Hail, Saudi Arabia',
-    description: 'Moving Brands Forward. Yougoloun is a full-service digital marketing agency in Hail, Saudi Arabia, building digital growth engines for brands across the GCC and MENA.',
+    description: 'Content That Communicates & Advertising That Converts. Yougoloun is a content writing and media buying agency in Hail, Saudi Arabia, for businesses across the GCC and MENA.',
     ogLocale: 'en_US',
   },
 };

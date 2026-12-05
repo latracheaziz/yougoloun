@@ -221,7 +221,10 @@ function Gallery({ plaster, base }: { plaster: Material; base: Material }) {
 
 // ── plaza: four doorway arches (the cornerstones), objects on plinths, the orb ─────────
 const ARCH = { W: 4.6, H: 6.8, w: 2.5, hIn: 5.0, depth: 0.95 };
-const RING_COLORS: Token[] = ['blue', 'green', 'blueLight', 'greenLight'];
+/** Gate glow colours, start → end: the two core services light two gates each (content blue, advertising green). */
+const RING_COLORS: Token[] = ['blueLight', 'blue', 'green', 'greenLight'];
+/** Which cornerstone (world.reveal index) lights gate i. */
+const GATE_OF = [0, 0, 1, 1];
 
 function Plaza({ plaster, trim }: { plaster: Material; trim: Material }) {
   const glowMats = useMemo(
@@ -236,8 +239,8 @@ function Plaza({ plaster, trim }: { plaster: Material; trim: Material }) {
   useEffect(() => () => (plinth.dispose(), plinthCap.dispose(), base.dispose()), [plinth, plinthCap, base]);
 
   useFrame(() => {
-    world.reveal.forEach((r, i) => {
-      glowMats[i].opacity = Math.min(1, r * 1.2) * lerp(0.55, 0.85, world.meet);
+    glowMats.forEach((m, i) => {
+      m.opacity = Math.min(1, world.reveal[GATE_OF[i]] * 1.2) * lerp(0.55, 0.85, world.meet);
     });
   });
 
